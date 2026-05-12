@@ -70,8 +70,7 @@ E-COMMERCE-WEBSITE
 │   ├── wishlist.html
 │   ├── style.css
 │   └── script.js
-
----
+```
 
 🗄 Database Setup
 Create Database
