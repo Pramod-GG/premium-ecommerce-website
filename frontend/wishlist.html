@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Wishlist</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Wishlist ❤️</h1>
+
+    <div class="nav-buttons">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="cart.html">
+            Cart
+        </a>
+
+    </div>
+
+</header>
+
+<div id="product-container"></div>
+
+<script>
+
+const container =
+document.getElementById("product-container");
+
+let wishlist =
+JSON.parse(localStorage.getItem("wishlist"))
+|| [];
+
+wishlist.forEach(product=>{
+
+    const card =
+    document.createElement("div");
+
+    card.classList.add("card");
+
+    card.innerHTML = `
+
+        <h2>${product.name}</h2>
+
+        <h3>₹${product.price}</h3>
+    `;
+
+    container.appendChild(card);
+});
+
+</script>
+
+</body>
+</html>

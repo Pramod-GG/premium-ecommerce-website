@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Shopping Cart 🛒</h1>
+
+    <div class="nav-buttons">
+
+        <a href="index.html">
+
+            Home
+
+        </a>
+
+        <a href="wishlist.html">
+
+            Wishlist ❤️
+
+        </a>
+
+    </div>
+
+</header>
+
+<div id="cart-container"></div>
+
+<h2 id="total"></h2>
+
+<a href="checkout.html"
+class="checkout-btn">
+
+    Proceed To Checkout
+
+</a>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart"))
+|| [];
+
+const cartContainer =
+document.getElementById("cart-container");
+
+function displayCart(){
+
+    cartContainer.innerHTML = "";
+
+    let total = 0;
+
+    if(cart.length === 0){
+
+        cartContainer.innerHTML = `
+
+            <div class="empty-cart">
+
+                <h2>Your Cart is Empty 🛒</h2>
+
+            </div>
+        `;
+
+        document.getElementById("total")
+        .innerText = "";
+
+        return;
+    }
+
+    cart.forEach((item,index)=>{
+
+        total += item.price * item.quantity;
+
+        cartContainer.innerHTML += `
+
+        <div class="card">
+
+            <h2>${item.name}</h2>
+
+            <p>
+
+                Quantity:
+                ${item.quantity}
+
+            </p>
+
+            <h3>₹${item.price}</h3>
+
+            <div class="card-buttons">
+
+                <button onclick="increaseQty(${index})">
+
+                    +
+
+                </button>
+
+                <button onclick="decreaseQty(${index})">
+
+                    -
+
+                </button>
+
+                <button onclick="removeItem(${index})">
+
+                    Remove
+
+                </button>
+
+            </div>
+
+        </div>
+        `;
+    });
+
+    document.getElementById("total")
+    .innerText = "Total: ₹" + total;
+}
+
+function increaseQty(index){
+
+    cart[index].quantity++;
+
+    updateCart();
+}
+
+function decreaseQty(index){
+
+    if(cart[index].quantity > 1){
+
+        cart[index].quantity--;
+    }
+
+    updateCart();
+}
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    updateCart();
+}
+
+function updateCart(){
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    displayCart();
+}
+
+displayCart();
+
+</script>
+
+</body>
+</html>
