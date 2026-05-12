@@ -72,12 +72,29 @@ E-COMMERCE-WEBSITE
 │   └── script.js
 ```
 
-🗄 Database Setup
-Create Database
+---
+
+# 🗄 Database Setup
+
+## Create Database
+
+```sql
 CREATE DATABASE ecommerce;
-Use Database
+```
+
+---
+
+## Use Database
+
+```sql
 USE ecommerce;
-Create Products Table
+```
+
+---
+
+## Create Products Table
+
+```sql
 CREATE TABLE products (
 
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -94,7 +111,13 @@ CREATE TABLE products (
 
     rating DOUBLE
 );
-Insert Sample Products
+```
+
+---
+
+## Insert Sample Products
+
+```sql
 INSERT INTO products
 (name,description,price,image_url,category,rating)
 
@@ -113,55 +136,86 @@ VALUES
 'phone.jpg',
 'Electronics',
 4.5);
-▶️ Running The Project
-Backend
+```
+
+---
+
+# ▶️ Running The Project
+
+## Backend
 
 Open terminal inside backend folder:
 
+```bash
 ./mvnw spring-boot:run
+```
 
 OR
 
+```bash
 mvn spring-boot:run
+```
 
 Backend runs on:
 
+```text
 http://localhost:8080
-Frontend
+```
+
+---
+
+## Frontend
 
 Open:
 
+```text
 frontend/index.html
+```
 
 using Live Server in VS Code.
 
-📸 Screenshots
-Home Page
-Hero Section
-Product Cards
-Ratings
-Dark Mode
-Cart Page
-Quantity Management
-Checkout Button
-Wishlist Page
-Saved Products
-Checkout Page
-Payment Form
-🌟 Future Enhancements
-User Authentication
-JWT Security
-Razorpay Integration
-Admin Product Upload
-Order History
-AI Product Recommendations
-Cloud Deployment
-👨‍💻 Author
+---
 
-Pramod G G
+# 📸 Screenshots
+
+## Home Page
+- Hero Section
+- Product Cards
+- Ratings
+- Dark Mode
+
+## Cart Page
+- Quantity Management
+- Checkout Button
+
+## Wishlist Page
+- Saved Products
+
+## Checkout Page
+- Payment Form
+
+---
+
+# 🌟 Future Enhancements
+
+- User Authentication
+- JWT Security
+- Razorpay Integration
+- Admin Product Upload
+- Order History
+- AI Product Recommendations
+- Cloud Deployment
+
+---
+
+# 👨‍💻 Author
+
+**Pramod G G**
 
 Computer Science & Design Student
 
-⭐ GitHub
+---
+
+# ⭐ GitHub
 
 If you like this project, give it a ⭐ on GitHub.
